@@ -427,17 +427,17 @@ export default function IOSummaryPage({ onSendToController }) {
                         <TableCell className="py-2.5 px-4 text-sm">{row.component}</TableCell>
                         <TableCell className="py-2.5 px-4 text-sm font-medium">{row.instance}</TableCell>
                         <TableCell className="py-2.5 px-4 text-sm">{row.description}</TableCell>
-                        <TableCell className="py-2.5 px-4 text-center tabular-nums">
-                          {row.DI ? <Check size={16} weight="bold" className="text-emerald-600 dark:text-emerald-400 mx-auto" /> : ""}
+                        <TableCell className="py-2.5 px-4 text-center">
+                          {row.DI ? <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-900/50"><Check size={14} weight="bold" className="text-emerald-700 dark:text-emerald-300" /></span> : <span className="text-muted-foreground/30">-</span>}
                         </TableCell>
-                        <TableCell className="py-2.5 px-4 text-center tabular-nums">
-                          {row.DO ? <Check size={16} weight="bold" className="text-amber-600 dark:text-amber-400 mx-auto" /> : ""}
+                        <TableCell className="py-2.5 px-4 text-center">
+                          {row.DO ? <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-900/50"><Check size={14} weight="bold" className="text-amber-700 dark:text-amber-300" /></span> : <span className="text-muted-foreground/30">-</span>}
                         </TableCell>
-                        <TableCell className="py-2.5 px-4 text-center tabular-nums">
-                          {row.AI ? <Check size={16} weight="bold" className="text-purple-600 dark:text-purple-400 mx-auto" /> : ""}
+                        <TableCell className="py-2.5 px-4 text-center">
+                          {row.AI ? <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-purple-100 dark:bg-purple-900/50"><Check size={14} weight="bold" className="text-purple-700 dark:text-purple-300" /></span> : <span className="text-muted-foreground/30">-</span>}
                         </TableCell>
-                        <TableCell className="py-2.5 px-4 text-center tabular-nums">
-                          {row.AO ? <Check size={16} weight="bold" className="text-red-600 dark:text-red-400 mx-auto" /> : ""}
+                        <TableCell className="py-2.5 px-4 text-center">
+                          {row.AO ? <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-100 dark:bg-red-900/50"><Check size={14} weight="bold" className="text-red-700 dark:text-red-300" /></span> : <span className="text-muted-foreground/30">-</span>}
                         </TableCell>
                         <TableCell className="py-2.5 px-4 text-sm text-muted-foreground">{row.remark}</TableCell>
                       </TableRow>
