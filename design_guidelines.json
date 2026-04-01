@@ -1,0 +1,127 @@
+{
+  "theme": "Light",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "color_palette": {
+    "mode": "light",
+    "background": {
+      "light": "bg-slate-50",
+      "dark": "bg-[#0B1120]"
+    },
+    "surface": {
+      "light": "bg-white",
+      "dark": "bg-slate-900"
+    },
+    "primary": {
+      "light": "bg-blue-600",
+      "dark": "bg-blue-500"
+    },
+    "text": {
+      "light": {
+        "primary": "text-slate-900",
+        "secondary": "text-slate-600",
+        "muted": "text-slate-500"
+      },
+      "dark": {
+        "primary": "text-white",
+        "secondary": "text-slate-300",
+        "muted": "text-slate-400"
+      }
+    },
+    "border": {
+      "light": "border-slate-200",
+      "dark": "border-slate-800"
+    },
+    "status": {
+      "success": "text-emerald-600 dark:text-emerald-400",
+      "warning": "text-amber-600 dark:text-amber-400",
+      "danger": "text-red-600 dark:text-red-400",
+      "info": "text-blue-600 dark:text-blue-400"
+    }
+  },
+  "typography": {
+    "font_families": {
+      "heading": "Chivo, sans-serif",
+      "body": "'IBM Plex Sans', sans-serif",
+      "mono": "'JetBrains Mono', monospace"
+    },
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl font-black tracking-tighter leading-none",
+      "h2": "text-2xl sm:text-3xl font-bold tracking-tight",
+      "h3": "text-xl sm:text-2xl font-semibold tracking-tight",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-sm sm:text-base leading-relaxed",
+      "small": "text-xs font-medium tracking-wide uppercase",
+      "data_table": "text-sm tabular-nums"
+    }
+  },
+  "layout_and_spacing": {
+    "philosophy": "Precision Engineering & Control Room Density",
+    "grid_system": {
+      "type": "Control Room Grid",
+      "classes": "grid grid-cols-1 md:grid-cols-4 lg:grid-cols-12 gap-4 sm:gap-6",
+      "behavior": "Dense, explicit col-span allocations. Full height utilization."
+    },
+    "container_padding": "p-4 sm:p-6 lg:p-8",
+    "component_radius": "rounded-sm",
+    "borders": "1px solid (border-slate-200 dark:border-slate-800), use Grid Borders style for tables and nested areas"
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-blue-600 hover:bg-blue-700 text-white rounded-sm shadow-sm transition-colors",
+      "secondary": "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-900 dark:text-white rounded-sm",
+      "ghost": "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-sm"
+    },
+    "cards": {
+      "default": "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-sm shadow-sm p-4 sm:p-6",
+      "active": "border-blue-500 shadow-md ring-1 ring-blue-500/20"
+    },
+    "data_tables": {
+      "container": "border border-slate-200 dark:border-slate-800 rounded-sm overflow-hidden",
+      "header": "bg-slate-50 dark:bg-slate-800/50 text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400 py-3 px-4",
+      "row": "border-t border-slate-200 dark:border-slate-800 hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors",
+      "cell": "py-3 px-4 text-sm whitespace-nowrap",
+      "numeric_cell": "py-3 px-4 text-sm text-right tabular-nums",
+      "sticky_rules": "Use sticky top-0 for header, frozen left columns for critical IDs"
+    },
+    "forms": {
+      "input": "bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-sm px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-shadow",
+      "label": "block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1"
+    }
+  },
+  "motion_and_interactions": {
+    "hover_states": "Crisp background transitions (duration-150 ease-in-out), subtle border darken/lighten",
+    "focus_states": "High contrast ring (ring-2 ring-blue-500 ring-offset-2 ring-offset-white dark:ring-offset-slate-950)",
+    "page_transitions": "Minimalist fade-in for data heavy views to avoid performance lag"
+  },
+  "media_assets": {
+    "logos": [
+      {
+        "category": "App Logo",
+        "url": "https://images.unsplash.com/photo-1761624159468-82b4dd9f3fd8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwxfHxjb3Jwb3JhdGUlMjBlbmdpbmVlcmluZyUyMGxvZ28lMjBibHVlfGVufDB8fHx8MTc3NTAzNTIyNnww&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract technical blue ribbon, use for main branding. Apply mix-blend-multiply in light mode or screen in dark mode if needed."
+      }
+    ],
+    "backgrounds": [
+      {
+        "category": "Auth/Hero Background",
+        "url": "https://static.prod-images.emergentagent.com/jobs/c41bb3d1-f4c3-4c30-9439-a24b463bce15/images/183b0efb459db860ecfc475138315188f73e476ae65648b853934e22fb4b781f.png",
+        "description": "High-end corporate abstract background for login or blank slate screens. Ensure text overlays have solid or glassmorphism backing."
+      }
+    ],
+    "icons": "Use @phosphor-icons/react for a dense, highly professional and technical dashboard feel. Install: yarn add @phosphor-icons/react"
+  },
+  "testing": {
+    "rules": "All interactive elements MUST include data-testid. Examples: data-testid='add-sublocation-btn', data-testid='io-summary-export', data-testid='controller-selection-table'"
+  },
+  "instructions_to_main_agent": [
+    "Install Google Fonts 'Chivo' (Heading) and 'IBM Plex Sans' (Body) in index.css",
+    "Install @phosphor-icons/react. Do not use generic icons.",
+    "Implement strict dark mode toggling using Tailwind 'dark:' classes across the entire app.",
+    "Data Tables are central to the UX. Ensure tabular-nums are used for IO counts and addressing keys.",
+    "Use standard Shadcn components but heavily configure them for density: remove large padding (p-6 -> p-4), set rounded-sm (not rounded-xl).",
+    "The UI is a PWA tool. Do not add marketing fluff to the main dashboard. Focus completely on the Data tables and control selection interfaces.",
+    "Implement LocalStorage wrappers carefully to ensure all projects, sub-locations, and mapped IOs persist seamlessly.",
+    "Controller Power Rail (280mA limit) must feature a clear progress bar (green -> amber -> red) reflecting live calculations.",
+    "Export to Excel must use an explicit robust client-side library like xlsx. Emphasize the Export action as a primary utility."
+  ]
+}
