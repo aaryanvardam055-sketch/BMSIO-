@@ -1,61 +1,29 @@
-# BMS IO Config Pro - PRD
+# BMS IO Configure - PRD
 
 ## Original Problem Statement
-Build a complete production-ready Progressive Web App (PWA) for BMS/HVAC engineering with two modules:
-1. IO Summary Generator
-2. Controller Selection Tool
+Build a complete production-ready PWA for BMS/HVAC engineering with IO Summary Generator, Controller Selection Tool, and Component Library management.
 
 ## Architecture
-- **Frontend**: React (client-side only)
-- **Backend**: None (pure client-side PWA)
-- **Storage**: localStorage
-- **Export**: SheetJS (xlsx) for Excel import/export
-- **PWA**: manifest.json, service-worker.js
-
-## User Personas
-- BMS/HVAC Engineers
-- Building Automation System Designers
-- Control Panel Designers
-
-## Core Requirements
-- IO Summary Generator with sub-locations, component selection, instance generation, description mapping
-- Controller Selection with PXC controller database, TXM module allocation, power rail management
-- Excel export/import
-- PWA with offline support
-- localStorage persistence
-- Dark mode toggle
-- Responsive design (desktop + mobile)
+- Frontend: React (client-side only), no backend
+- Storage: localStorage
+- Export: SheetJS (xlsx) for Excel import/export
+- PWA: manifest.json, service-worker.js
 
 ## What's Been Implemented (2026-04-01)
-- [x] Dashboard with module cards and navigation
-- [x] IO Summary Generator (full workflow: project setup → sub-locations → components → instances → descriptions → summary table)
-- [x] Controller Selection Tool (PXC selection, TXM allocation, power rails, address keys)
-- [x] Excel export (IO Summary + Controller results)
-- [x] Excel import for IO Summary
-- [x] "Send to Controller" button passing IO totals between modules
-- [x] Dark mode toggle
-- [x] PWA manifest + service worker
-- [x] Mobile responsive layout with sidebar
-- [x] Comprehensive data tables with color-coded IO indicators
-- [x] Engineering Mode vs Cost Mode for controller selection
+- [x] IO Summary Generator (full workflow with sub-location wise IO totals)
+- [x] Controller Selection Tool (PXC + TXM + power rails + address keys)
+- [x] Component Library Manager (add/import/export components & descriptions)
+- [x] Custom component support (add FCU, VRF, etc. with IO descriptions)
+- [x] Excel import/export for IO Summary, Controller results, and Component Library
+- [x] Power rail fix: Rail 1=280mA (PXC), subsequent=1000mA (TXS1.12F10)
+- [x] Sub-location wise IO breakdown table
+- [x] Dark mode toggle, PWA, offline support
+- [x] App renamed to "BMS IO Configure"
 
-## Testing Results
-- Frontend: 98% pass rate
-- All core features working correctly
-- Navigation, dark mode, mobile responsive all verified
-
-## Prioritized Backlog
-### P0 (Critical) - All Completed
-### P1 (Important)
-- Print-friendly view for IO Summary table
-- Multiple project save/load support
-### P2 (Nice to have)
-- Dark mode auto-detection from system preference
-- PWA install notification
-- Undo/Redo for IO selections
+## Testing: 100% pass rate (iteration 2)
 
 ## Next Tasks
-- Additional HVAC component types (FCU, VRF, etc.)
-- Custom description entries beyond hardcoded dataset
-- PDF export option
-- Project sharing via file export/import
+- Print-friendly view
+- Multiple project save/load
+- PDF export
+- More HVAC component types (user can now self-add via Component Library)
