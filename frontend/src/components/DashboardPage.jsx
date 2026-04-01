@@ -1,11 +1,13 @@
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useComponentLibrary } from "@/hooks/useComponentLibrary";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { HardDrives, Cpu, ArrowRight, Database, CloudArrowDown } from "@phosphor-icons/react";
+import { HardDrives, Cpu, ArrowRight, Database, CloudArrowDown, Package } from "@phosphor-icons/react";
 
 export default function DashboardPage({ onNavigate }) {
   const [project] = useLocalStorage("bms-project", { name: "", location: "", subLocations: [] });
+  const { allComponentTypes } = useComponentLibrary();
 
   const totalPoints = project.subLocations.reduce(
     (sum, sl) => sum + sl.instances.reduce((s, i) => s + i.descriptions.length, 0),
@@ -78,6 +80,31 @@ export default function DashboardPage({ onNavigate }) {
             <div className="flex gap-2">
               <Badge variant="secondary" className="rounded-sm">Engineering Mode</Badge>
               <Badge variant="secondary" className="rounded-sm">Cost Mode</Badge>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card
+          className="rounded-sm border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 transition-colors cursor-pointer group md:col-span-2"
+          onClick={() => onNavigate("library")}
+          data-testid="dashboard-library-card"
+        >
+          <CardContent className="p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="p-3 rounded-sm bg-blue-100 dark:bg-blue-950">
+                <Package size={24} weight="duotone" className="text-blue-600 dark:text-blue-400" />
+              </div>
+              <ArrowRight size={20} className="text-muted-foreground group-hover:text-blue-500 transition-colors" />
+            </div>
+            <div>
+              <h3 className="text-xl font-semibold tracking-tight">Component Library</h3>
+              <p className="text-sm text-muted-foreground mt-1">
+                Add new HVAC component types, import IO descriptions from Excel, and manage your custom library. Components added here appear in IO Summary.
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <Badge variant="secondary" className="rounded-sm">{allComponentTypes.length} components</Badge>
+              <Badge variant="secondary" className="rounded-sm">Excel Import/Export</Badge>
             </div>
           </CardContent>
         </Card>

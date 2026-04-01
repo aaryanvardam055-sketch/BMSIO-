@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
-import { IO_DESCRIPTIONS, COMPONENT_TYPES } from "@/data/ioDescriptions";
+import { useComponentLibrary } from "@/hooks/useComponentLibrary";
 import { exportIOSummaryToExcel, importIOSummaryFromExcel } from "@/lib/excelUtils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,7 @@ import {
 } from "@phosphor-icons/react";
 
 export default function IOSummaryPage({ onSendToController }) {
+  const { allDescriptions, allComponentTypes } = useComponentLibrary();
   const [project, setProject] = useLocalStorage("bms-project", {
     name: "",
     location: "",
@@ -131,7 +132,7 @@ export default function IOSummaryPage({ onSendToController }) {
   }, [setProject]);
 
   const selectAllDescriptions = useCallback((subLocId, instanceId, componentType) => {
-    const allDescs = IO_DESCRIPTIONS[componentType] || [];
+    const allDescs = allDescriptions[componentType] || [];
     setProject((prev) => ({
       ...prev,
       subLocations: prev.subLocations.map((sl) => {
@@ -145,7 +146,7 @@ export default function IOSummaryPage({ onSendToController }) {
         };
       }),
     }));
-  }, [setProject]);
+  }, [setProject, allDescriptions]);
 
   // Build summary rows
   const summaryRows = [];
@@ -354,6 +355,8 @@ export default function IOSummaryPage({ onSendToController }) {
               onSelectAll={(instId, compType) => selectAllDescriptions(sl.id, instId, compType)}
               editingInstance={editingInstance}
               onEditInstance={setEditingInstance}
+              allComponentTypes={allComponentTypes}
+              allDescriptions={allDescriptions}
             />
           ))}
 
@@ -523,6 +526,7 @@ export default function IOSummaryPage({ onSendToController }) {
 function SubLocationCard({
   subLocation, expanded, onToggleExpand, onRemove, onToggleComponent,
   onUpdateQty, onToggleDescription, onSelectAll, editingInstance, onEditInstance,
+  allComponentTypes, allDescriptions,
 }) {
   const sl = subLocation;
   const totalPoints = sl.instances.reduce((sum, inst) => sum + inst.descriptions.length, 0);
@@ -570,8 +574,8 @@ function SubLocationCard({
             <label className="text-xs font-medium uppercase tracking-wider text-muted-foreground mb-2 block">
               Select Components
             </label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {COMPONENT_TYPES.map((type) => {
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2">
+              {allComponentTypes.map((type) => {
                 const isSelected = sl.components.some((c) => c.type === type);
                 const comp = sl.components.find((c) => c.type === type);
                 return (
@@ -620,7 +624,7 @@ function SubLocationCard({
               <div className="space-y-2">
                 {sl.instances.map((inst) => {
                   const isEditing = editingInstance === inst.id;
-                  const availableDescs = IO_DESCRIPTIONS[inst.component] || [];
+                  const availableDescs = allDescriptions[inst.component] || [];
                   return (
                     <div
                       key={inst.id}

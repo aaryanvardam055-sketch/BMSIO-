@@ -4,6 +4,7 @@ import Layout from "@/components/Layout";
 import DashboardPage from "@/components/DashboardPage";
 import IOSummaryPage from "@/components/io-summary/IOSummaryPage";
 import ControllerPage from "@/components/controller/ControllerPage";
+import ComponentLibraryPage from "@/components/ComponentLibraryPage";
 
 function App() {
   const [activeModule, setActiveModule] = useState("home");
@@ -20,6 +21,8 @@ function App() {
         return <IOSummaryPage onSendToController={handleSendToController} />;
       case "controller":
         return <ControllerPage initialValues={controllerInitValues} />;
+      case "library":
+        return <ComponentLibraryPage />;
       default:
         return <DashboardPage onNavigate={setActiveModule} />;
     }

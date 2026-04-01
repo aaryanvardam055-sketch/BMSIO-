@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTheme } from "@/hooks/useTheme";
 import { Button } from "@/components/ui/button";
-import { Sun, Moon, List, X, HardDrives, Cpu, House, Download } from "@phosphor-icons/react";
+import { Sun, Moon, List, X, HardDrives, Cpu, House, Download, Package } from "@phosphor-icons/react";
 import { InstallPWA } from "@/components/InstallPWA";
 
 export default function Layout({ children, activeModule, onModuleChange }) {
@@ -12,6 +12,7 @@ export default function Layout({ children, activeModule, onModuleChange }) {
     { id: "home", label: "Dashboard", icon: House },
     { id: "io-summary", label: "IO Summary", icon: HardDrives },
     { id: "controller", label: "Controller Selection", icon: Cpu },
+    { id: "library", label: "Component Library", icon: Package },
   ];
 
   return (
