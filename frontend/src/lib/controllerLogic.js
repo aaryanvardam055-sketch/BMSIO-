@@ -263,12 +263,15 @@ function allocateTXMModules(remainDI, remainDO, remainAI, remainAO, mode) {
 }
 
 /**
- * Configure power rails with 280mA limit per rail
+ * Configure power rails
+ * Rail 1: max 280mA (powered by PXC's 300mA supply)
+ * Subsequent rails: max 1000mA (powered by TXS1.12F10 @ 1.2A, 1000mA usable)
  */
 function configurePowerRails(modules, maxPower) {
   const rails = [];
-  let currentRail = { id: 1, modules: [], totalPower: 0 };
-  const maxPerRail = 280;
+  const RAIL_1_MAX = 280;
+  const ADDITIONAL_RAIL_MAX = 1000; // TXS1.12F10 provides 1.2A, 1000mA usable for TXM modules
+  let currentRail = { id: 1, modules: [], totalPower: 0, maxPower: RAIL_1_MAX };
 
   // Flatten modules by quantity
   const flatModules = [];
@@ -279,9 +282,15 @@ function configurePowerRails(modules, maxPower) {
   });
 
   flatModules.forEach((mod) => {
-    if (currentRail.totalPower + mod.power > maxPerRail) {
+    const currentMax = currentRail.maxPower;
+    if (currentRail.totalPower + mod.power > currentMax) {
       rails.push(currentRail);
-      currentRail = { id: rails.length + 2, modules: [], totalPower: 0 };
+      currentRail = {
+        id: rails.length + 2,
+        modules: [],
+        totalPower: 0,
+        maxPower: ADDITIONAL_RAIL_MAX,
+      };
     }
     currentRail.modules.push(mod);
     currentRail.totalPower += mod.power;

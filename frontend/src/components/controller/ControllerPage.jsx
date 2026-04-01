@@ -370,7 +370,8 @@ function ControllerResults({ result }) {
           <CardContent className="p-4 pt-2">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {result.railConfiguration.rails.map((rail) => {
-                const pct = (rail.totalPower / 280) * 100;
+                const railMax = rail.maxPower || 280;
+                const pct = (rail.totalPower / railMax) * 100;
                 const barColor = pct > 90 ? "bg-red-500" : pct > 70 ? "bg-amber-500" : "bg-emerald-500";
                 return (
                   <div
@@ -380,7 +381,7 @@ function ControllerResults({ result }) {
                   >
                     <div className="flex justify-between items-center">
                       <span className="text-sm font-semibold">Rail {rail.id}</span>
-                      <span className="text-xs tabular-nums text-muted-foreground">{rail.totalPower} / 280 mA</span>
+                      <span className="text-xs tabular-nums text-muted-foreground">{rail.totalPower} / {railMax} mA</span>
                     </div>
                     <div className="h-2.5 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                       <div
@@ -395,6 +396,12 @@ function ControllerResults({ result }) {
                         </Badge>
                       ))}
                     </div>
+                    {rail.id === 1 && (
+                      <p className="text-xs text-muted-foreground">Powered by PXC (max 280 mA)</p>
+                    )}
+                    {rail.id > 1 && (
+                      <p className="text-xs text-muted-foreground">Powered by TXS1.12F10 (max 1000 mA)</p>
+                    )}
                   </div>
                 );
               })}

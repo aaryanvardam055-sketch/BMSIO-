@@ -3,7 +3,7 @@ import * as XLSX from "xlsx";
 /**
  * Export IO Summary data to Excel
  */
-export function exportIOSummaryToExcel(rows, projectName, totals) {
+export function exportIOSummaryToExcel(rows, projectName, totals, subLocationTotals) {
   const wsData = [
     ["IO Summary Report"],
     [`Project: ${projectName}`],
@@ -27,6 +27,17 @@ export function exportIOSummaryToExcel(rows, projectName, totals) {
 
   wsData.push([]);
   wsData.push(["", "", "", "TOTALS", totals.DI, totals.DO, totals.AI, totals.AO, ""]);
+
+  // Add sub-location wise totals
+  if (subLocationTotals && subLocationTotals.length > 0) {
+    wsData.push([]);
+    wsData.push(["Sub-Location Wise IO Summary"]);
+    wsData.push(["Sub-Location", "", "", "", "DI", "DO", "AI", "AO", "Total IO"]);
+    subLocationTotals.forEach((sl) => {
+      wsData.push([sl.name, "", "", "", sl.DI, sl.DO, sl.AI, sl.AO, sl.DI + sl.DO + sl.AI + sl.AO]);
+    });
+    wsData.push(["Grand Total", "", "", "", totals.DI, totals.DO, totals.AI, totals.AO, totals.DI + totals.DO + totals.AI + totals.AO]);
+  }
 
   const ws = XLSX.utils.aoa_to_sheet(wsData);
 

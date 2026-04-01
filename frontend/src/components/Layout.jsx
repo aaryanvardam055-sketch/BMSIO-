@@ -32,10 +32,10 @@ export default function Layout({ children, activeModule, onModuleChange }) {
           <div className="flex items-center gap-2">
             <Cpu size={24} weight="duotone" className="text-blue-600 dark:text-blue-400" />
             <h1 className="text-lg font-bold tracking-tight hidden sm:block">
-              BMS IO Config Pro
+              BMS IO Configure
             </h1>
             <h1 className="text-lg font-bold tracking-tight sm:hidden">
-              BMS Pro
+              BMS IO
             </h1>
           </div>
 

@@ -17,7 +17,7 @@ export default function DashboardPage({ onNavigate }) {
       {/* Hero */}
       <div className="space-y-2">
         <h1 className="text-4xl sm:text-5xl font-black tracking-tighter leading-none">
-          BMS IO Config Pro
+          BMS IO Configure
         </h1>
         <p className="text-base text-muted-foreground max-w-lg">
           Engineering-grade IO summary generation and controller selection tool for Building Management Systems.

@@ -1,6 +1,6 @@
 {
-  "short_name": "BMS Config",
-  "name": "BMS IO Config Pro",
+  "short_name": "BMS IO Configure",
+  "name": "BMS IO Configure",
   "description": "Engineering-grade IO summary generation and controller selection tool for BMS/HVAC projects",
   "icons": [
     {

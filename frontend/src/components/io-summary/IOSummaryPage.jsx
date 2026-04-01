@@ -178,7 +178,7 @@ export default function IOSummaryPage({ onSendToController }) {
   );
 
   const handleExport = () => {
-    exportIOSummaryToExcel(summaryRows, project.name, totals);
+    exportIOSummaryToExcel(summaryRows, project.name, totals, subLocationTotals);
   };
 
   const handleImport = async (e) => {
@@ -243,6 +243,19 @@ export default function IOSummaryPage({ onSendToController }) {
   };
 
   const totalIO = totals.DI + totals.DO + totals.AI + totals.AO;
+
+  // Build sub-location wise IO totals
+  const subLocationTotals = project.subLocations.map((sl) => {
+    const slRows = summaryRows.filter((r) => r.subLocation === sl.name);
+    return {
+      name: sl.name,
+      DI: slRows.reduce((s, r) => s + (r.DI || 0), 0),
+      DO: slRows.reduce((s, r) => s + (r.DO || 0), 0),
+      AI: slRows.reduce((s, r) => s + (r.AI || 0), 0),
+      AO: slRows.reduce((s, r) => s + (r.AO || 0), 0),
+      total: slRows.length,
+    };
+  }).filter((s) => s.total > 0);
 
   return (
     <div className="space-y-6 animate-fade-in" data-testid="io-summary-page">
@@ -402,6 +415,49 @@ export default function IOSummaryPage({ onSendToController }) {
                 </div>
               ))}
             </div>
+
+            {/* Sub-Location Wise IO Totals */}
+            {subLocationTotals.length > 1 && (
+              <div className="mb-4" data-testid="sublocation-io-totals">
+                <h4 className="text-xs font-medium uppercase tracking-wider text-muted-foreground mb-2">Sub-Location Wise IO Breakdown</h4>
+                <div className="border border-slate-200 dark:border-slate-800 rounded-sm overflow-hidden">
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="bg-slate-50 dark:bg-slate-800/50">
+                        <TableHead className="text-xs font-medium uppercase tracking-wider text-muted-foreground py-2.5 px-4">Sub-Location</TableHead>
+                        <TableHead className="text-xs font-medium uppercase tracking-wider text-muted-foreground py-2.5 px-4 text-center">DI</TableHead>
+                        <TableHead className="text-xs font-medium uppercase tracking-wider text-muted-foreground py-2.5 px-4 text-center">DO</TableHead>
+                        <TableHead className="text-xs font-medium uppercase tracking-wider text-muted-foreground py-2.5 px-4 text-center">AI</TableHead>
+                        <TableHead className="text-xs font-medium uppercase tracking-wider text-muted-foreground py-2.5 px-4 text-center">AO</TableHead>
+                        <TableHead className="text-xs font-medium uppercase tracking-wider text-muted-foreground py-2.5 px-4 text-center">Total IO</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {subLocationTotals.map((sl) => (
+                        <TableRow key={sl.name} className="border-t border-slate-200 dark:border-slate-800">
+                          <TableCell className="py-2.5 px-4 text-sm font-medium">{sl.name}</TableCell>
+                          <TableCell className="py-2.5 px-4 text-sm text-center tabular-nums text-emerald-700 dark:text-emerald-400 font-semibold">{sl.DI}</TableCell>
+                          <TableCell className="py-2.5 px-4 text-sm text-center tabular-nums text-amber-700 dark:text-amber-400 font-semibold">{sl.DO}</TableCell>
+                          <TableCell className="py-2.5 px-4 text-sm text-center tabular-nums text-purple-700 dark:text-purple-400 font-semibold">{sl.AI}</TableCell>
+                          <TableCell className="py-2.5 px-4 text-sm text-center tabular-nums text-red-700 dark:text-red-400 font-semibold">{sl.AO}</TableCell>
+                          <TableCell className="py-2.5 px-4 text-sm text-center tabular-nums font-bold">{sl.DI + sl.DO + sl.AI + sl.AO}</TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                    <TableFooter>
+                      <TableRow className="bg-slate-100 dark:bg-slate-800 font-semibold">
+                        <TableCell className="py-2.5 px-4 text-sm font-bold">Grand Total</TableCell>
+                        <TableCell className="py-2.5 px-4 text-sm text-center tabular-nums font-bold">{totals.DI}</TableCell>
+                        <TableCell className="py-2.5 px-4 text-sm text-center tabular-nums font-bold">{totals.DO}</TableCell>
+                        <TableCell className="py-2.5 px-4 text-sm text-center tabular-nums font-bold">{totals.AI}</TableCell>
+                        <TableCell className="py-2.5 px-4 text-sm text-center tabular-nums font-bold">{totals.AO}</TableCell>
+                        <TableCell className="py-2.5 px-4 text-sm text-center tabular-nums font-bold">{totalIO}</TableCell>
+                      </TableRow>
+                    </TableFooter>
+                  </Table>
+                </div>
+              </div>
+            )}
 
             {/* Table */}
             <div className="border border-slate-200 dark:border-slate-800 rounded-sm overflow-hidden">
